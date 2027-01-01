@@ -4,19 +4,18 @@
 <meta name="description" content="양의 해를 맞아 새해 인사 올립니다.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://leemij.github.io/">
-<meta property="og:title" content="이준형의 2027 새해 인사">
-<meta property="og:description" content="양의 해를 맞아 새해 인사 올립니다.">
-<meta property="og:image" content="https://leemij.github.io/thumb.jpg?v=3">
+<meta property="og:title" content="이준형이 보내는 2027년 새해 인사🐑">
+<meta property="og:description" content="2026년 한 해 보내 주신 마음에 감사드립니다. 새해에도 잘 부탁드립니다!">
+<meta property="og:image" content="https://leemij.github.io/thumb.jpg?v=4">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:height" content="600">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <style>
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;color-scheme:light;background:#d92f26;color:#35140f;font:20px/1.65 "IBM Plex Sans KR","Noto Sans CJK KR",sans-serif;word-break:keep-all;overflow-x:clip}
 h1,h2,button,.big{font-family:Jua,"IBM Plex Sans KR","Noto Sans CJK KR",sans-serif;font-weight:400}
 h1,h2,p{margin:0}[hidden]{display:none!important}
-button{font-size:22px;min-height:62px;border:0;border-radius:18px;cursor:pointer;color:#35140f;background:#fff;padding:10px 16px;line-height:1.35}
+button{font-size:21px;min-height:62px;border:0;border-radius:18px;cursor:pointer;color:#35140f;background:#fff;padding:10px 16px;line-height:1.35}
 button:hover{filter:brightness(.97)}button:active{transform:scale(.97)}
 :focus-visible{outline:3px solid #8f1713;outline-offset:3px}
 .go{background:#d92f26;color:#fff}
@@ -72,7 +71,7 @@ input{width:100%;height:54px;font:inherit;border:2px solid #e8c9a0;border-radius
 <section id="start">
 <p class="c">안녕하세요, 이준형입니다.<br>양의 해를 맞아 새해 인사 올립니다.</p>
 <button class="go" id="skip">새해 편지 읽기</button>
-<button id="go">나와 닮은 양 찾아보기</button>
+<button id="go">네 가지 질문으로 보는 나의 새해</button>
 </section>
 <section id="quiz" hidden>
 <div class="bar" id="bar"></div><h2 class="c" id="q" tabindex="-1"></h2><div class="opts" id="opts"></div>
@@ -80,10 +79,10 @@ input{width:100%;height:54px;font:inherit;border:2px solid #e8c9a0;border-radius
 <section id="result" hidden>
 <div class="c"><p id="pre"></p><h2 id="ttl" tabindex="-1"></h2><p id="desc"></p></div>
 <div class="letter"><p id="to" class="big" style="font-size:24px"></p><div id="body"></div><p id="bye">2027년에도 늘 건강하시고, 새해 복 많이 받으십시오.</p><div class="sign big"><img src="face.jpg" alt="">이준형 올림</div></div>
-<button class="go" id="find">나와 닮은 양 찾아보기</button>
+<button class="go" id="find">네 가지 질문으로 보는 나의 새해</button>
 <button id="share" style="background:#fee500;color:#191600">카카오톡으로 공유하기</button>
 <button class="go" id="copy">답장 인사 복사하기</button><p class="c" id="msg" role="status"></p>
-<p class="c big" style="font-size:22px">다른 양도 만나 보세요</p><div class="all" id="all"></div>
+<p class="c big" style="font-size:22px">다른 유형도 살펴보세요</p><div class="all" id="all"></div>
 <button id="again">처음으로</button>
 </section>
 </div></main>
@@ -94,16 +93,16 @@ function safe(im){im.onerror=function(){im.onerror=null;im.src=im.src.replace('.
 // 모두에게 같은 편지
 var LETTER=["이 편지를 열어 주셔서 고맙습니다. 새해 첫인사를 어떻게 드리면 좋을까 고민하다가, 고마운 얼굴들을 떠올리며 마음을 적어 봅니다.","바쁘다는 이유로 자주 안부를 여쭙지 못했습니다. 그래도 함께한 순간과 건네주신 말씀은 제게 오래 남아, 지난 한 해를 지나는 데 큰 힘이 되었습니다.","새해에는 몸도 마음도 편안하시고, 애쓰신 만큼 좋은 소식이 찾아오기를 바랍니다. 웃으실 일이 작년보다 하나라도 더 많으시기를 진심으로 기원합니다."];
 var T={all:['새해 편지',''],
-cloud:['뭉게양','서두르지 않고 제 길을 가는 여유로운 양'],
-dash:['돌진양','마음먹으면 먼저 나서는 씩씩한 양'],
-neat:['꼼꼼양','작은 것도 놓치지 않는 믿음직한 양'],
-warm:['다정양','곁에 있으면 마음이 포근해지는 양']};
+cloud:['여유의 양','서두르지 않고 자신의 속도를 지키며, 넓은 시야로 주변까지 편안하게 하는 분입니다.'],
+dash:['도전의 양','망설임보다 실행이 앞서, 새로운 길을 먼저 열어 가는 분입니다.'],
+neat:['신뢰의 양','작은 약속도 소홀히 하지 않아, 믿고 맡길 수 있는 분입니다.'],
+warm:['온기의 양','사람의 마음을 먼저 살펴, 함께 있으면 든든하고 따뜻한 분입니다.']};
 var framed=window.self!==window.top; // claude.ai 안에서는 공유 창을 열 수 없어 버튼을 숨깁니다
 var K=['cloud','dash','neat','warm'];
-var Q=[['새해 첫날 아침,\n가장 먼저 하는 일은?',[['느긋하게\n푹 자기','cloud'],['해돋이 보러\n나서기','dash'],['새 달력에\n일정 적기','neat'],['가족에게\n안부 전하기','warm']]],
-['떡국을 먹을 때\n나는?',[['모두 넉넉한지\n먼저 살펴요','warm'],['고명까지 예쁘게\n올려요','neat'],['씩씩하게\n한 그릇 더!','dash'],['천천히 국물부터\n음미해요','cloud']]],
-['뜻밖의 용돈이\n생긴다면?',[['계획을 세워\n나눠 둬요','neat'],['함께 맛있는 걸\n먹어요','warm'],['일단 넣어 두고\n잊어버려요','cloud'],['하고 싶던 일을\n바로 해요','dash']]],
-['2027년에 더\n많았으면 하는 것은?',[['새로운 도전','dash'],['느긋한 휴식','cloud'],['좋은 사람들과\n보내는 시간','warm'],['차곡차곡 쌓이는\n보람','neat']]]];
+var Q=[['새해에 가장\n지키고 싶은 것은?',[['마음의 여유','cloud'],['새로운 도전','dash'],['꾸준한 습관','neat'],['소중한 관계','warm']]],
+['중요한 결정을\n앞두었을 때 나는?',[['믿는 사람과\n상의한다','warm'],['자료와 근거를\n확인한다','neat'],['실행하며\n답을 찾는다','dash'],['한 걸음 물러나\n생각한다','cloud']]],
+['지난 한 해, 스스로\n칭찬하고 싶은 일은?',[['맡은 일을\n끝까지 해낸 것','neat'],['주변 사람을\n살뜰히 챙긴 것','warm'],['지치지 않게\n나를 돌본 것','cloud'],['망설이던 일을\n시작한 것','dash']]],
+['함께하고 싶은\n사람은?',[['추진력 있는\n사람','dash'],['차분하고\n여유 있는 사람','cloud'],['배려가\n깊은 사람','warm'],['약속을\n지키는 사람','neat']]]];
 var BACK='<button id="back" aria-label="이전"><svg width="26" height="26" viewBox="0 0 22 22" fill="none" stroke="#35140f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4 7 11l7 7"/></svg></button>';
 var s={step:'start',ans:[],type:'all',mine:null};
 function lines(e,t){e.textContent='';t.split('\n').forEach(function(x,i){if(i)e.appendChild(document.createElement('br'));e.appendChild(document.createTextNode(x))})}
@@ -125,7 +124,7 @@ function draw(){
   Q[n][1].forEach(function(o){var b=document.createElement('button');lines(b,o[0]);b.onclick=answer(o[1]);$('opts').appendChild(b)})}
  if(s.step==='result'){
   var t=T[s.type],own=s.type===s.mine;
-  $('pre').textContent=man?'2027년 새해를 맞아':own?'나와 닮은 양은':'이런 양도 있어요';
+  $('pre').textContent=man?'2027년 새해를 맞아':own?'2027년의 나는':'또 다른 유형';
   $('ttl').textContent=t[0];$('desc').textContent=t[1];$('to').textContent='소중한 인연께';$('body').textContent='';LETTER.forEach(function(x){var p=document.createElement('p');p.textContent=x;$('body').appendChild(p)});$('msg').textContent='';
   $('find').hidden=!!s.mine;$('share').hidden=framed;$('copy').className=s.mine&&framed?'go':'';
   $('all').textContent='';K.forEach(function(k){var b=document.createElement('button'),g=document.createElement('img');safe(g);g.src=k+'.webp';g.alt='';b.appendChild(g);b.appendChild(document.createTextNode(T[k][0]));b.setAttribute('aria-pressed',k===s.type);b.onclick=read(k);$('all').appendChild(b)})}
