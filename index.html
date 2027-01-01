@@ -6,7 +6,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="이준형이 보내는 2027년 새해 인사🐑">
 <meta property="og:description" content="2026년 한 해 보내 주신 마음에 감사드립니다. 새해에도 잘 부탁드립니다!">
-<meta property="og:image" content="https://leemij.github.io/thumb.jpg?v=4">
+<meta property="og:image" content="https://leemij.github.io/thumb.jpg?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="600">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
@@ -103,6 +103,8 @@ var Q=[['새해에 가장\n지키고 싶은 것은?',[['마음의 여유','cloud
 ['중요한 결정을\n앞두었을 때 나는?',[['믿는 사람과\n상의한다','warm'],['자료와 근거를\n확인한다','neat'],['실행하며\n답을 찾는다','dash'],['한 걸음 물러나\n생각한다','cloud']]],
 ['지난 한 해, 스스로\n칭찬하고 싶은 일은?',[['맡은 일을\n끝까지 해낸 것','neat'],['주변 사람을\n살뜰히 챙긴 것','warm'],['지치지 않게\n나를 돌본 것','cloud'],['망설이던 일을\n시작한 것','dash']]],
 ['함께하고 싶은\n사람은?',[['추진력 있는\n사람','dash'],['차분하고\n여유 있는 사람','cloud'],['배려가\n깊은 사람','warm'],['약속을\n지키는 사람','neat']]]];
+// 화면마다 달라지는 표정
+var MOOD=['wink','sulk','wow','man'],TAP=['wink','wow','tongue','man'],SAY=['새해 복 많이 받으세요!','벌써 2027년이에요!','올해도 많이 웃으세요!','건강하고 행복하세요!'],taps=0;
 var BACK='<button id="back" aria-label="이전"><svg width="26" height="26" viewBox="0 0 22 22" fill="none" stroke="#35140f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4 7 11l7 7"/></svg></button>';
 var s={step:'start',ans:[],type:'all',mine:null};
 function lines(e,t){e.textContent='';t.split('\n').forEach(function(x,i){if(i)e.appendChild(document.createElement('br'));e.appendChild(document.createTextNode(x))})}
@@ -113,7 +115,7 @@ function read(k){return function(){s.type=k;draw();top0()}}
 function draw(){
  $('app').setAttribute('data-step',s.step);
  ['start','quiz','result'].forEach(function(i){$(i).hidden=i!==s.step});
- var man=s.step!=='result'||K.indexOf(s.type)<0,src=(man?'man':s.type)+'.webp',im=$('img');
+ var man=s.step!=='result'||K.indexOf(s.type)<0,src=(man?(s.step==='quiz'?MOOD[s.ans.length]:'man'):s.type)+'.webp',im=$('img');
  $('app').setAttribute('data-man',man?'1':'0');
  if(im.getAttribute('data-s')!==src){im.setAttribute('data-s',src);safe(im);im.src=src;im.alt=man?'양 모자를 쓰고 손을 흔드는 이준형 캐릭터':T[s.type][0]+' 캐릭터'}
  if(s.step==='quiz'){
@@ -144,7 +146,11 @@ $('share').onclick=function(){
   function no(){if(old(t+'\n'+u))ok();else $('msg').textContent='주소를 길게 눌러 복사해 주세요: '+u}
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t+'\n'+u).then(ok,no);else no()}
  if(navigator.share)navigator.share({title:document.title,text:t,url:u}).catch(function(e){if(e.name!=='AbortError')copy()});else copy()};
-var tm;$('pic').onclick=function(){$('say').className='big on';clearTimeout(tm);tm=setTimeout(function(){$('say').className='big'},1800)};
+var tm;$('pic').onclick=function(){
+ $('say').className='big on';clearTimeout(tm);tm=setTimeout(function(){$('say').className='big'},1800);
+ if($('app').getAttribute('data-man')!=='1'||s.step==='quiz')return;
+ var k=taps++%4,im=$('img');$('say').textContent=SAY[k];im.setAttribute('data-s',TAP[k]+'.webp');safe(im);im.src=TAP[k]+'.webp'};
+window.addEventListener('load',function(){['wink','sulk','wow','tongue'].forEach(function(k){var g=new Image();safe(g);g.src=k+'.webp'})});
 for(var i=0;i<7;i++){var d=document.createElement('div');d.className='tuft';d.style.cssText='left:'+(i*37+6)%96+'%;animation-duration:'+(11+i%4*2)+'s;animation-delay:-'+i*1.9+'s';$('stage').insertBefore(d,$('stage').firstChild)}
 function boot(d){if(d&&(d.step==='start'||d.step==='quiz'||d.step==='result')&&(d.type===null||T[d.type||'all'])){for(var k in s)if(d[k]!==undefined)s[k]=d[k];if(!s.type)s.type='all'}draw()}
 var hot=window.claude&&window.claude.hot;
